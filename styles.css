@@ -1,0 +1,406 @@
+/* Estilos Generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna y legible */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #f0f0f0; /* Texto blanco suave para contrastar con el fondo */
+    /* Degradado Rojo a Negro - Elemento principal del diseño */
+    background: linear-gradient(to bottom, #CC0000 70%, #000000); /* Rojo vibrante a negro puro */
+    background-attachment: fixed; /* Mantiene el degradado fijo al hacer scroll */
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en enlaces ancla */
+}
+
+.container {
+    width: 85%; /* Un poco más ancho para mejor uso del espacio */
+    max-width: 1200px; /* Ancho máximo para evitar que se estire demasiado */
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+h1, h2, h3 {
+    color: #FFF; /* Texto blanco para los títulos */
+    text-align: center;
+    margin-bottom: 25px; /* Más espacio debajo de los títulos */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra para resaltar los títulos */
+}
+
+a {
+    color: #0744EA; /* Un azul cian brillante para los enlaces */
+    text-decoration: none;
+    transition: color 0.3s ease-in-out; /* Transición suave al pasar el mouse */
+}
+
+a:hover {
+    color: #B59999; /* Dorado al pasar el mouse para un toque premium */
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    background: #00CCFF; /* Fondo del botón azul cian */
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px; /* Botones más redondeados */
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.2s ease; /* Transición para el fondo y la escala */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    background: #FFD700; /* Dorado al pasar el mouse */
+    transform: translateY(-3px); /* Pequeño efecto de elevación */
+}
+
+/* Estilos del Encabezado (Header) */
+header {
+    background: rgba(0, 0, 0, 0.8); /* Negro semitransparente para el encabezado */
+    color: #fff;
+    padding: 15px 0;
+    position: sticky; /* Encabezado pegajoso al hacer scroll */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Sombra para el encabezado */
+}
+
+header .logo h1 {
+    margin: 0;
+    float: left;
+    color: #FFF;
+    font-size: 2.2em;
+    letter-spacing: 2px;
+}
+
+header nav {
+    float: right;
+    margin-top: 5px;
+}
+
+header nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header nav ul li {
+    display: inline-block; /* Usar inline-block para mejor control */
+    margin-left: 25px;
+}
+
+header nav ul li a {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: color 0.3s ease, transform 0.2s ease; /* Transición para el color y la escala */
+    position: relative; /* Para el efecto de subrayado animado */
+}
+
+header nav ul li a::after { /* Efecto de subrayado animado */
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #00CCFF;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease-out;
+}
+
+header nav ul li a:hover::after {
+    width: 100%;
+}
+
+header nav ul li a:hover {
+    color: #00CCFF;
+    transform: translateY(-2px); /* Pequeño efecto de elevación al pasar el mouse */
+}
+
+/* Sección de Héroe (Hero Section) */
+.hero-section {
+    min-height: 650px; /* Un poco más de altura */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden; /* Para contener animaciones */
+}
+
+/* Puedes añadir un fondo de imagen si lo deseas, por ejemplo: */
+/* .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/hero-optica-bg.jpg') no-repeat center center/cover;
+    opacity: 0.3;
+    z-index: -1;
+} */
+
+.hero-section h2 {
+    font-size: 3.8em; /* Título más grande */
+    margin-bottom: 20px;
+    animation: fadeInDown 1.2s ease-out; /* Animación de entrada */
+    letter-spacing: 1.5px;
+}
+
+.hero-section p {
+    font-size: 1.4em; /* Texto más grande */
+    margin-bottom: 40px;
+    animation: fadeInUp 1.2s ease-out 0.6s forwards; /* Animación con retraso */
+    opacity: 0; /* Inicia oculto para la animación */
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Secciones con Relleno */
+.section-padded {
+    padding: 80px 0; /* Más relleno para las secciones */
+    color: #f0f0f0;
+    background: rgba(0, 0, 0, 0.3); /* Un ligero fondo transparente para las secciones */
+    margin-top: 30px; /* Espacio entre secciones */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4); /* Sombra para dar profundidad */
+    border-radius: 10px; /* Bordes ligeramente redondeados */
+}
+
+.bg-dark {
+    background: rgba(0, 0, 0, 0.6); /* Un poco más oscuro para contraste */
+}
+
+/* Cuadrícula de Productos */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px; /* Más espacio entre productos */
+    margin-top: 40px;
+}
+
+.product-item {
+    background: rgba(255, 255, 255, 0.08); /* Fondo transparente para los ítems */
+    border-radius: 12px; /* Bordes más redondeados */
+    padding: 30px;
+    text-align: center;
+    width: 28%; /* Ajustado para 3 columnas con espacio */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada */
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out; /* Transición para transform y sombra */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+    opacity: 0; /* Oculto inicialmente para animación JS */
+    transform: translateY(30px); /* Posición inicial para animación JS */
+}
+
+.product-item:hover {
+    transform: translateY(-15px) scale(1.03); /* Elevación y ligero aumento de tamaño */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); /* Sombra más intensa al pasar el mouse */
+}
+
+.product-item img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 3px solid #00CCFF; /* Borde cian para las imágenes */
+}
+
+.product-item h3 {
+    color: #00CCFF; /* Título del producto en azul cian */
+    font-size: 1.6em;
+    margin-bottom: 10px;
+}
+
+.product-item p {
+    font-size: 1.1em;
+}
+
+/* Listas de Servicios y Promociones */
+.section-padded ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.section-padded ul li {
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-size: 1.1em;
+}
+
+.section-padded ul li:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px); /* Efecto de desplazamiento lateral */
+}
+
+.promo-item {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s ease;
+    border: 1px dashed #CC0000; /* Borde punteado rojo para promociones */
+}
+
+.promo-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.03) rotate(1deg); /* Ligero aumento y rotación */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+.promo-item h3 {
+    color: #FFD700; /* Título de promo en dorado */
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+/* Formulario de Contacto */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #00CCFF; /* Borde cian para los campos */
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15); /* Fondo transparente para los campos */
+    color: #fff; /* Texto blanco en los campos */
+    font-size: 1.1em;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #ccc; /* Color de placeholder más claro */
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #FFD700; /* Borde dorado al enfocar */
+    background: rgba(255, 255, 255, 0.25);
+    outline: none; /* Eliminar el contorno por defecto */
+}
+
+.contact-info p {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+}
+
+.contact-info p a {
+    color: #00CCFF;
+    font-weight: bold;
+}
+
+/* Pie de Página (Footer) */
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 50px; /* Espacio antes del pie de página */
+    border-top: 3px solid #CC0000; /* Línea divisoria roja */
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+
+/* Animaciones Keyframe */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Media Queries para Responsividad */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 10px 0;
+    }
+
+    header .logo h1 {
+        font-size: 1.8em;
+        float: none;
+        text-align: center;
+    }
+
+    header nav {
+        float: none;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    header nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero-section {
+        min-height: 400px;
+        padding: 40px 0;
+    }
+
+    .hero-section h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-section p {
+        font-size: 1em;
+    }
+
+    .product-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-item {
+        width: 80%; /* Los ítems de producto se vuelven más anchos en móviles */
+    }
+
+    .section-padded {
+        padding: 40px 0;
+    }
+
+    .section-padded ul li {
+        font-size: 1em;
+    }
+
+    .promo-item h3 {
+        font-size: 1.5em;
+    }
+}
